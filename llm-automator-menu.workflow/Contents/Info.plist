@@ -12,7 +12,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>llm-automator-openai</string>
+				<string>llm-automator-menu</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>runWorkflowAsService</string>
@@ -24,6 +24,8 @@
 			<array>
 				<string>public.utf8-plain-text</string>
 			</array>
+			<key>NSTimeout</key>
+			<string>600000</string>
 		</dict>
 	</array>
 </dict>

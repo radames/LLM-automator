@@ -1,0 +1,21 @@
+# Text shown in dialogs. To translate, edit the text in quotes here,
+# and the names and prompts in actions.toml.
+# Keep the words in {braces} as they are.
+
+title = "LLM Automator"
+menu_prompt = "What should I do with the selection?"
+custom_action = "Custom instruction…"
+custom_prompt = "Instruction for the selected text:"
+copy = "Copy"
+close = "Close"
+
+error_no_key = 'No API key found ("{name}"). Add it in Terminal with: ~/.config/llm-automator/run.sh setup'
+error_key_rejected = "{provider} rejected the API key or sign-in."
+error_rate_limit = "Rate limited. Try again in a moment."
+error_connection = "Could not reach {provider}. Check your connection, or that the local server is running."
+error_api = "API error {status}: {message}"
+error_declined = "The model declined this request."
+error_too_long = "The selection is too long: the answer was cut off."
+error_empty = "The model returned an empty answer."
+error_no_action = 'No action with id "{id}" in {file}'
+error_no_provider = 'No provider "{name}" in {file}'

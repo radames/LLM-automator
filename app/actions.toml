@@ -1,0 +1,53 @@
+# Edit or translate freely; changes apply on the next run. Keep each id as it is.
+# output: "append"  = keep the original, add the result below it
+#         "replace" = replace the selection
+#         "show"    = show in a dialog with a Copy button, leave the text alone
+# provider: optional, use another provider from settings.toml for this action only
+
+[[action]]
+id = "fix"
+name = "Fix + polish (keep original above)"
+output = "append"
+prompt = "Fix spelling and grammar errors, improve clarity, and make sure the writing is polished and professional. Keep the original voice and tone."
+
+[[action]]
+id = "grammar"
+name = "Fix spelling and grammar only"
+prompt = "Fix only spelling, grammar and punctuation errors. Do not rephrase or change word choices that are already correct."
+
+[[action]]
+id = "shorter"
+name = "Make it shorter"
+prompt = "Make this about half as long. Keep every important fact and the author's voice."
+
+[[action]]
+id = "friendly"
+name = "Friendlier tone"
+prompt = "Rewrite in a warm, casual tone, as to a colleague. Fix any errors."
+
+[[action]]
+id = "formal"
+name = "More formal tone"
+prompt = "Rewrite in a professional, formal tone. Fix any errors."
+
+[[action]]
+id = "bullets"
+name = "Turn into bullet points"
+prompt = "Restructure as a concise bullet list using '- '."
+
+[[action]]
+id = "english"
+name = "Translate to English"
+prompt = "Translate to natural, fluent English."
+
+[[action]]
+id = "summary"
+name = "Summarize (show only)"
+output = "show"
+prompt = "Summarize in at most three plain-text sentences."
+
+[[action]]
+id = "explain-fixes"
+name = "Explain my mistakes (show only)"
+output = "show"
+prompt = "List the spelling and grammar mistakes in this text, one per line, as: wrong -> right (short reason). Plain text. If there are none, say so."

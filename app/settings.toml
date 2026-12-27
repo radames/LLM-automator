@@ -1,0 +1,35 @@
+# Which provider to use. Change it here, or run: ~/.config/llm-automator/run.sh setup
+provider = "claude"
+
+# key: name of the API key in the macOS Keychain. env: environment variable checked first.
+# effort: how much the model thinks. "low" is fast; delete the line if a model rejects it.
+
+[providers.claude]
+model = "claude-sonnet-5-6"
+effort = "low"
+key = "anthropic-api-key"
+env = "ANTHROPIC_API_KEY"
+
+# Every provider with a base_url is called through the OpenAI-style chat API,
+# so you can add others (LM Studio, OpenRouter, ...) the same way.
+
+[providers.openai]
+base_url = "https://api.openai.com/v1"
+model = "gpt-6-luna"
+effort = "low"
+key = "openai-api-key"
+env = "OPENAI_API_KEY"
+
+# Hugging Face Inference Providers. Models: https://huggingface.co/inference/models
+# Add :fastest, :cheapest or a provider name to the model, for example "openai/gpt-oss-120b:fastest".
+[providers.huggingface]
+base_url = "https://router.huggingface.co/v1"
+model = "deepseek-ai/DeepSeek-V4.1-Flash"
+effort = "low"
+key = "huggingface-token"
+env = "HF_TOKEN"
+
+# Runs on your Mac, no key. First: ollama pull gemma3
+[providers.ollama]
+base_url = "http://localhost:11434/v1"
+model = "gemma3"

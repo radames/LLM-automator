@@ -24,6 +24,8 @@
 			<array>
 				<string>public.utf8-plain-text</string>
 			</array>
+			<key>NSTimeout</key>
+			<string>600000</string>
 		</dict>
 	</array>
 </dict>

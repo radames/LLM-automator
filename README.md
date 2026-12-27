@@ -1,76 +1,107 @@
 # LLM-automator
 
-## Guides
-[Huggingface-Backend](#huggingface-backend)  
-[Ollama](#ollama-backend)  
-[OpenAI](#openai)  
+Select text in any app that supports macOS Services, press a shortcut, and a language model fixes or rewrites it. Works with Claude, OpenAI, Hugging Face and Ollama.
 
-For a multi-platform solution, consider [plock project](https://github.com/jasonjmcghee/plock)
+Pick an action from the menu:
 
-# Huggingface Backend
+https://github.com/user-attachments/assets/67cf87fc-266f-4a45-8d60-9181b87cf20c
 
-## Installation
+Or fix the text right away with the quick fix, here in Slack (recorded with an earlier version):
 
-Get `HF_TOKEN` from <https://huggingface.co/settings/tokens>
+https://github.com/user-attachments/assets/a346bbac-8b48-422f-8015-8deb0feae4d4
 
-Edit `llm-automator.workflow` with the Automator app, replace `HF_TOKEN` with your token.
+## Install
 
-You may also edit `MODEL="mistralai/Mixtral-8x7B-Instruct-v0.1"` to use a different LLM from [huggingface.co/models](https://huggingface.co/models?pipeline_tag=text-generation&other=endpoints_compatible&sort=trending)
-
-<img src="assets/step-1.jpg" style="max-width: 600px;" />
-
-<img src="assets/step-2.jpg" style="max-width: 600px;" />
-
-Install the workflow. This essentially copies the workflow to `~/Library/Services/llm-automator.workflow`.
-
-<img src="assets/step-3.jpg" style="max-width: 600px;" />
-
-<img src="assets/step-4.jpg" style="max-width: 600px;" />
-
-Go to System Preferences -> Keyboard -> Shortcuts -> Services -> General -> llm-automator, and set the shortcut to whatever you want, in my case I set it to `⌃⌥⌘M`.
-
-<img src="assets/step-5.jpg" style="max-width: 600px;" />
-
-<img src="assets/step-6.jpg" style="max-width: 600px;" />
-
-## Usage
-
-In any OSX application, select some text, and press the shortcut you set in step 3. The selected text will be replaced with the generated text from the model.
-
-# Ollama Backend
-
-Install [ollama](https://ollama.ai/)
-
-Run in the background:
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) (`brew install uv`).
 
 ```bash
-ollama run mistral
+git clone https://github.com/radames/LLM-automator.git
+cd LLM-automator
+./install.sh claude    # or: openai, huggingface, ollama
 ```
 
-Install `llm-automator-ollama.workflow` the same way as above, no need to edit and add token, however you may edit `MODEL="mistral"`, in case you want to use a different model
+The installer asks for that provider's API key and saves it in the macOS Keychain (Ollama needs no key). It adds two services:
 
-<img src="assets/step-7.jpg" width="270"/>
+- `llm-automator` fixes and polishes the text, and puts the result below the original
+- `llm-automator-menu` lets you pick an action, or type your own instruction
 
+Set their shortcuts in System Settings -> Keyboard -> Keyboard Shortcuts -> Services -> Text. You can also right-click selected text and look under Services.
 
-## Vision
+<img src="assets/shortcuts.png" width="600" alt="Keyboard Shortcuts settings, Services section, with shortcuts set for llm-automator and llm-automator-menu" />
 
+To update, run `git pull` and `./install.sh` again. Your provider and settings are kept.
 
+## What the menu does
 
-https://github.com/radames/LLM-automator/assets/102277/d3336837-2b3d-471d-8c04-47e572cec411
+<img src="assets/menu.png" width="600" alt="Action menu open over selected text in an email" />
 
+- Fix and polish, keeping the original above
+- Fix spelling and grammar only
+- Make it shorter, friendlier or more formal
+- Turn into bullet points
+- Translate to English
+- Summarize, or explain your mistakes, in a dialog that leaves your text alone
+- Custom instruction: type what you want
 
+If something goes wrong, your text stays as it was and a message tells you why.
 
+## Providers
 
-# OpenAI
+| Provider | What you need |
+|---|---|
+| `claude` | [API key](https://platform.claude.com/settings/keys) |
+| `openai` | [API key](https://platform.openai.com/api-keys) |
+| `huggingface` | [Token with the Inference Providers permission](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained) |
+| `ollama` | [Ollama](https://ollama.com) running, and `ollama pull gemma3`. No key, the text stays on your Mac |
 
+To switch provider or change a key later:
 
-Install `llm-automator-openai.workflow` the same way as above, however you may edit `OPENAI_KEY = "sk-.........."` and `MODEL = "gpt-4-1106-preview"`, in case you want to use a different model
+```bash
+~/.config/llm-automator/run.sh setup openai    # switch to a provider
+~/.config/llm-automator/run.sh setup           # pick from a list, or change a key
+```
 
-<img width="270" alt="image" src="https://github.com/radames/LLM-automator/assets/102277/47b8c108-72ed-4e3d-ab0e-fc10a1374858">
+Models are set in `~/.config/llm-automator/settings.toml`. You can add any other service with an OpenAI-style API there, for example LM Studio:
+
+```toml
+[providers.lmstudio]
+base_url = "http://localhost:1234/v1"
+model = "your-model-name"
+```
+
+Hugging Face [Inference Providers](https://huggingface.co/docs/inference-providers) gives access to many open models with one token. Add `:fastest`, `:cheapest` or a provider name to the model to control where it runs.
+
+With Ollama, text longer than the model's context can be cut off. For long selections, [raise the context length](https://docs.ollama.com/context-length).
+
+## Customize
+
+Edit `~/.config/llm-automator/actions.toml` to change the prompts or add an action:
+
+```toml
+[[action]]
+id = "slack"
+name = "Slack message"
+output = "replace"     # or "append" / "show"
+prompt = "Fix errors, make it shorter and friendly, suitable for Slack."
+# provider = "ollama"  # optional: use another provider for this action only
+```
+
+## Translate
+
+All the text in the dialogs is in two files. Edit them in `~/.config/llm-automator/`, no code changes needed:
+
+- `strings.toml`: dialogs and error messages
+- `actions.toml`: action names and prompts
+
+## Troubleshooting
+
+```bash
+~/.config/llm-automator/run.sh doctor    # show the setup and send one tiny test request
+~/.config/llm-automator/run.sh upgrade   # update the SDKs now (automatic once a week)
+```
+
+To uninstall, delete `llm-automator.workflow` and `llm-automator-menu.workflow` from `~/Library/Services`, and the `~/.config/llm-automator` folder. Saved keys can be removed in the Keychain Access app.
 
 ----
-https://github.com/radames/LLM-automator/assets/102277/5144a46d-7b3c-443e-a86e-c0b8205085f1
 
-
-
-
+For a multi-platform solution, consider the [plock project](https://github.com/jasonjmcghee/plock).

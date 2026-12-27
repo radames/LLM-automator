@@ -27,7 +27,7 @@ The installer asks for that provider's API key and saves it in the macOS Keychai
 
 Set their shortcuts in System Settings -> Keyboard -> Keyboard Shortcuts -> Services -> Text. You can also right-click selected text and look under Services.
 
-<img src="assets/step-6.jpg" width="600" alt="Keyboard shortcut settings for Services" />
+<img src="assets/shortcuts.png" width="600" alt="Keyboard Shortcuts settings, Services section, with shortcuts set for llm-automator and llm-automator-menu" />
 
 To update, run `git pull` and `./install.sh` again. Your provider and settings are kept.
 
